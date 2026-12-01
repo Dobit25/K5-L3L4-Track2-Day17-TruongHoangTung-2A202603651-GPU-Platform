@@ -4,9 +4,9 @@
 
 ## 1. Thông tin học viên
 
-- Họ và tên:
-- MSSV:
-- Lớp:
+- Họ và tên: Trương Hoàng Tùng
+- MSSV: 2A202603651
+- Lớp: L3A
 - Email:
 - Link repo bài nộp:
 - Ngày học Day17 theo lịch lớp:

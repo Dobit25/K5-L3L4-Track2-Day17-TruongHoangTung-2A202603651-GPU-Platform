@@ -1,0 +1,29 @@
+{
+  "python": "3.12.14",
+  "os": "Windows 11",
+  "machine": "AMD64",
+  "cpu_count": 16,
+  "node_hash": "14daab0b3bd0",
+  "time": 1796148368.4707687,
+  "nvidia_smi": {
+    "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "driver": "610.74",
+    "memory": "6141 MiB",
+    "uuid_hash": "21e26e068467"
+  },
+  "torch": "2.14.1+cu126",
+  "torch_cuda": "12.6",
+  "torch_hip": null,
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "capability": [
+    8,
+    9
+  ],
+  "cudnn": 91002,
+  "mps_available": false,
+  "spawn_ok": true,
+  "io_ok": true,
+  "py_ok": true,
+  "suggested_n_workers": 8
+}
