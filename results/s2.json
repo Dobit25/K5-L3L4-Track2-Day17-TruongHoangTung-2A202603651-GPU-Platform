@@ -1,0 +1,130 @@
+{
+  "time": 1796181699.7493176,
+  "matrix": {
+    "n": 8,
+    "seconds": {
+      "w1/sequential": 1.5768061999997371,
+      "w1/threads": 2.22745359999999,
+      "w1/processes": 0.6784708000000137,
+      "w1/async": 2.077858699999979,
+      "w2/sequential": 1.3718541999996887,
+      "w2/threads": 0.20866830000022674,
+      "w2/processes": 0.5508304999998472,
+      "w2/async": 1.2949923999999555,
+      "w3/sequential": 6.89624109999977,
+      "w3/threads": 0.7643209999996543,
+      "w3/processes": 1.0806195999998636,
+      "w3/async": 0.861362900000131
+    },
+    "time": 1796181596.2666333,
+    "fingerprint": {
+      "python": "3.12.14",
+      "os": "Windows 11",
+      "machine": "AMD64",
+      "cpu_count": 16,
+      "node_hash": "14daab0b3bd0",
+      "time": 1796181596.2934134,
+      "nvidia_smi": {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "driver": "610.74",
+        "memory": "6141 MiB",
+        "uuid_hash": "21e26e068467"
+      },
+      "torch": "2.14.1+cu126",
+      "torch_cuda": "12.6",
+      "torch_hip": null,
+      "cuda_available": true,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "capability": [
+        8,
+        9
+      ],
+      "cudnn": 91002,
+      "mps_available": false
+    },
+    "predictions_sha": "ad8e33d6c115320d",
+    "predictions_mtime": 1796180294.3579414
+  },
+  "scale_w1_processes": {
+    "w": "w1",
+    "mode": "processes",
+    "seconds": {
+      "1": 1.8021554000001743,
+      "2": 1.0691182999999,
+      "4": 0.7345310000000609,
+      "8": 0.6276519000002736
+    },
+    "time": 1796181616.5738487,
+    "fingerprint": {
+      "python": "3.12.14",
+      "os": "Windows 11",
+      "machine": "AMD64",
+      "cpu_count": 16,
+      "node_hash": "14daab0b3bd0",
+      "time": 1796181616.610219,
+      "nvidia_smi": {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "driver": "610.74",
+        "memory": "6141 MiB",
+        "uuid_hash": "21e26e068467"
+      },
+      "torch": "2.14.1+cu126",
+      "torch_cuda": "12.6",
+      "torch_hip": null,
+      "cuda_available": true,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "capability": [
+        8,
+        9
+      ],
+      "cudnn": 91002,
+      "mps_available": false
+    }
+  },
+  "shard": {
+    "n": 4,
+    "total": 6000,
+    "processed_once": 6000,
+    "duplicates": 0,
+    "missing": 0,
+    "per_worker": {
+      "0": 1525,
+      "1": 1447,
+      "2": 1481,
+      "3": 1547
+    },
+    "per_worker_s": {
+      "0": 0.7959603000003881,
+      "1": 0.7452038999999786,
+      "2": 0.7804926000003434,
+      "3": 0.802489599999717
+    },
+    "wall_s": 1.9948974999997517,
+    "imbalance": 1.0313333333333334,
+    "time": 1796181641.5419343
+  },
+  "autoscale_cpu_sim": {
+    "seed": 1415,
+    "cold_s": 0.1809542999999394,
+    "p95_wait_s": 211,
+    "slo_violation_rate": 0.9495120916419177,
+    "worker_seconds": 296.0,
+    "late_task_seconds": 242519.0,
+    "cost": 48799.8,
+    "scale_changes": 0,
+    "served": 2357,
+    "time": 1796181699.0767126
+  },
+  "autoscale_queue_sim": {
+    "seed": 1415,
+    "cold_s": 0.1809542999999394,
+    "p95_wait_s": 1,
+    "slo_violation_rate": 0.0,
+    "worker_seconds": 540.0,
+    "late_task_seconds": 0.0,
+    "cost": 540.0,
+    "scale_changes": 12,
+    "served": 2357,
+    "time": 1796181699.406051
+  }
+}
