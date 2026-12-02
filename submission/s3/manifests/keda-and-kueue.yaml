@@ -47,3 +47,4 @@ metadata:
   namespace: rag-prod
 spec:
   clusterQueue: gpu-shared-clusterqueue
+
