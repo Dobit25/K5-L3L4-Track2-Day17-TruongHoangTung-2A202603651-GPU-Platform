@@ -1,0 +1,121 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.14.1+cu126",
+  "onnxruntime": "1.22.0",
+  "active_ort_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "input_size": [
+    416,
+    416
+  ],
+  "onnx_size_mb": 20.29,
+  "dog_detections": [
+    {
+      "class": "bicycle",
+      "score": 0.8874,
+      "box_xyxy": [
+        124.3,
+        130.3,
+        560.6,
+        418.7
+      ]
+    },
+    {
+      "class": "car",
+      "score": 0.6991,
+      "box_xyxy": [
+        470.5,
+        81.3,
+        688.3,
+        169.4
+      ]
+    },
+    {
+      "class": "cat",
+      "score": 0.555,
+      "box_xyxy": [
+        131.0,
+        218.1,
+        310.1,
+        540.5
+      ]
+    },
+    {
+      "class": "dog",
+      "score": 0.541,
+      "box_xyxy": [
+        130.7,
+        216.7,
+        312.9,
+        541.3
+      ]
+    },
+    {
+      "class": "truck",
+      "score": 0.5127,
+      "box_xyxy": [
+        473.3,
+        79.5,
+        689.9,
+        168.6
+      ]
+    }
+  ],
+  "b1_pipeline_breakdown": {
+    "cpu_preproc_ms": 1.307,
+    "gpu_forward_ms": 11.931,
+    "cpu_postproc_nms_ms": 1.097,
+    "total_pipeline_ms": 14.335,
+    "cpu_share_pct": 16.8
+  },
+  "pytorch_benchmarks": {
+    "pytorch_fp32_b1": {
+      "batch": 1,
+      "median_ms": 10.54,
+      "img_s": 94.9,
+      "speedup_vs_b1": 1.0
+    },
+    "pytorch_fp32_b16": {
+      "batch": 16,
+      "median_ms": 29.656,
+      "img_s": 539.5,
+      "speedup_vs_b1": 5.68
+    },
+    "pytorch_fp16_b16": {
+      "batch": 16,
+      "median_ms": 17.449,
+      "img_s": 917.0,
+      "speedup_vs_b1": 9.66
+    },
+    "pytorch_fp16_cl_b16": {
+      "batch": 16,
+      "median_ms": 16.096,
+      "img_s": 994.0,
+      "speedup_vs_b1": 10.47
+    }
+  },
+  "onnxruntime_gpu_benchmarks": {
+    "onnxruntime_gpu_fp32_b1": {
+      "batch": 1,
+      "median_ms": 7.198,
+      "img_s": 138.9,
+      "speedup_vs_pt_b1": 1.46
+    },
+    "onnxruntime_gpu_fp32_b16": {
+      "batch": 16,
+      "median_ms": 30.137,
+      "img_s": 530.9,
+      "speedup_vs_pt_b1": 5.59
+    }
+  },
+  "onnx_vs_pytorch_diff": {
+    "raw_max_abs_diff": 8.183639526367188,
+    "raw_mean_abs_diff": 0.0031581157818436623,
+    "filtered_det_count_pt": 5,
+    "filtered_det_count_ort": 5,
+    "filtered_det_box_max_diff_px": 0.01068115234375
+  },
+  "time": 1796182637.8612072
+}

@@ -1,0 +1,60 @@
+{
+  "workload": "w1_route_cost (16 tasks)",
+  "ns": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "runs": {
+    "python_312_gil": {
+      "python": "3.12.14",
+      "version_full": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+      "gil_enabled": true,
+      "sequential_s": 1.5404,
+      "threads": {
+        "1": {
+          "seconds": 1.5675,
+          "speedup": 0.983
+        },
+        "2": {
+          "seconds": 2.1859,
+          "speedup": 0.705
+        },
+        "4": {
+          "seconds": 1.8563,
+          "speedup": 0.83
+        },
+        "8": {
+          "seconds": 1.8766,
+          "speedup": 0.821
+        }
+      }
+    },
+    "python_314t_nogil": {
+      "python": "3.14.7",
+      "version_full": "3.14.7 free-threading build (main, Aug 25 2026, 14:02:33) [MSC v.1944 64 bit (AMD64)]",
+      "gil_enabled": false,
+      "sequential_s": 1.5698,
+      "threads": {
+        "1": {
+          "seconds": 1.7835,
+          "speedup": 0.88
+        },
+        "2": {
+          "seconds": 1.1786,
+          "speedup": 1.332
+        },
+        "4": {
+          "seconds": 0.6765,
+          "speedup": 2.321
+        },
+        "8": {
+          "seconds": 0.3895,
+          "speedup": 4.03
+        }
+      }
+    }
+  },
+  "time": 1796182442.6877854
+}
