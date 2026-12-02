@@ -1,0 +1,11 @@
+{
+  "source": "bench_channels_last.json",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "valid": true,
+  "X_gpu_img_s": 24152.109988758995,
+  "batch": 256,
+  "p50_ms": 7.309749999990345,
+  "p95_ms": 7.880200000045079,
+  "T_cold_s": 0.1809542999999394,
+  "time": 1796181299.762694
+}
