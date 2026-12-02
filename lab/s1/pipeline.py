@@ -78,12 +78,16 @@ def infer_loader():
 
 
 def train_one_epoch(model, opt, loader, device) -> list[float]:
-    model.train()
     use_cuda = device.type == "cuda"
+    if use_cuda:
+        model.to(memory_format=torch.channels_last)
+    model.train()
     scaler = torch.amp.GradScaler("cuda", enabled=use_cuda)
     loss_tensors = []
     for x, y in loader:
         x = _preprocess_on_device(x.to(device, non_blocking=True))
+        if use_cuda:
+            x = x.to(memory_format=torch.channels_last)
         y = y.to(device, non_blocking=True)
         opt.zero_grad(set_to_none=True)
         with torch.amp.autocast("cuda", dtype=torch.float16, enabled=use_cuda):
@@ -97,12 +101,14 @@ def train_one_epoch(model, opt, loader, device) -> list[float]:
 
 def prepare_for_inference(model, device):
     model = model.to(device).eval()
-    return model.half() if device.type == "cuda" else model
+    if device.type == "cuda":
+        return model.to(dtype=torch.float16, memory_format=torch.channels_last)
+    return model
 
 
 @torch.no_grad()
 def infer_step(model, x):
     x = _preprocess_on_device(x)
     if next(model.parameters()).dtype == torch.float16:
-        x = x.half()
+        x = x.to(dtype=torch.float16, memory_format=torch.channels_last)
     return model(x)
