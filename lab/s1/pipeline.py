@@ -25,9 +25,9 @@ from PIL import Image
 from lab.common import DATA
 
 IMAGE_SIZE = 64          # the camera crop size used at the sorting station
-BATCH_SIZE = 16
-INFER_BATCH = 16
-NUM_WORKERS = 4
+BATCH_SIZE = 128
+INFER_BATCH = 256
+NUM_WORKERS = 0
 MEAN, STD = (0.491, 0.482, 0.447), (0.247, 0.243, 0.262)
 
 
@@ -65,17 +65,15 @@ def infer_loader():
 
 def train_one_epoch(model, opt, loader, device) -> list[float]:
     model.train()
-    losses = []
-    for step, (x, y) in enumerate(loader):
+    loss_tensors = []
+    for x, y in loader:
         x, y = x.to(device), y.to(device)
         loss = F.cross_entropy(model(x), y)
-        opt.zero_grad()
+        opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
-        losses.append(loss.item())
-        if step % 100 == 0:
-            print(f"  step {step:4d}  loss {np.mean(losses[-100:]):.3f}")
-    return losses
+        loss_tensors.append(loss.detach())
+    return [float(v) for v in torch.stack(loss_tensors).cpu().tolist()]
 
 
 def prepare_for_inference(model, device):
