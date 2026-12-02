@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: embed-rerank-svc
+  namespace: rag-prod
+  labels:
+    app: embed-rerank-svc
+    tier: retrieval-rerank
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: embed-rerank-svc
+  template:
+    metadata:
+      labels:
+        app: embed-rerank-svc
+    spec:
+      nodeSelector:
+        nvidia.com/gpu.product: NVIDIA-L4
+      containers:
+        - name: embed-rerank
+          image: ghcr.io/huggingface/text-embeddings-inference:1.6
+          args:
+            - --model-id=BAAI/bge-m3
+            - --dtype=float16
+            - --max-batch-tokens=16384
+            - --port=8080
+          ports:
+            - name: http
+              containerPort: 8080
+          resources:
+            requests:
+              cpu: "2"
+              memory: "8Gi"
+              nvidia.com/gpu: 1
+            limits:
+              cpu: "4"
+              memory: "12Gi"
+              nvidia.com/gpu: 1
+          startupProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 3
+            failureThreshold: 20
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: embed-rerank-svc
+  namespace: rag-prod
+spec:
+  selector:
+    app: embed-rerank-svc
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

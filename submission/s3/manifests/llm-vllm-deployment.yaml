@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-vllm-svc
+  namespace: rag-prod
+  labels:
+    app: llm-vllm-svc
+    tier: llm-generation
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: llm-vllm-svc
+  template:
+    metadata:
+      labels:
+        app: llm-vllm-svc
+    spec:
+      nodeSelector:
+        nvidia.com/gpu.product: NVIDIA-L40S
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.6.6
+          args:
+            - --model=meta-llama/Llama-3.1-8B-Instruct
+            - --dtype=bfloat16
+            - --max-model-len=8192
+            - --gpu-memory-utilization=0.90
+            - --enable-chunked-prefill
+            - --port=8000
+          ports:
+            - name: http
+              containerPort: 8000
+          resources:
+            requests:
+              cpu: "4"
+              memory: "24Gi"
+              nvidia.com/gpu: 1
+            limits:
+              cpu: "8"
+              memory: "32Gi"
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: model-cache
+              mountPath: /root/.cache/huggingface
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 15
+            failureThreshold: 3
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sh", "-c", "sleep 10"]
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: hf-model-cache-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm-vllm-svc
+  namespace: rag-prod
+spec:
+  selector:
+    app: llm-vllm-svc
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
